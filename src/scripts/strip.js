@@ -9,7 +9,8 @@ export function initStrip(root, { ticker, reduced, onActive }) {
   const sets = [...track.querySelectorAll('[data-set]')];
   const first = [...sets[0].children];
   const all = sets.flatMap((s, k) => [...s.children].map((el) => ({ el, clone: k > 0, l: 0, w: 0, on: null })));
-  const BASE = reduced ? 0 : 0.55;
+  // Phones show one wide tile per screen, so drift faster there (about 75px/s vs 33px/s).
+  const BASE = reduced ? 0 : matchMedia('(pointer: coarse)').matches ? 1.25 : 0.55;
   const PAD = 160;
   let setW = 1, viewW = 1, offs = [];
   let pos = 0, vel = 0, dir = 1, drag = null, block = false, visible = true, hold = false, active = -1, lastCheck = 0;
