@@ -1,24 +1,45 @@
 // Infinite work slider. Drifts on its own; wheel, swipe and drag add speed.
-// One transform per frame on one layer; never blocks page scrolling.
+// Each tile moves on its own small layer and tiles outside the viewport are not
+// painted. (One transform on the whole ~30,000px track broke on iOS WebKit,
+// which tiles oversized layers and painted repeated frames.)
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function initStrip(root, { ticker, reduced, onActive }) {
   const track = root.querySelector('[data-track]');
   const sets = [...track.querySelectorAll('[data-set]')];
   const first = [...sets[0].children];
+  const all = sets.flatMap((s, k) => [...s.children].map((el) => ({ el, clone: k > 0, l: 0, w: 0, on: null })));
   const BASE = reduced ? 0 : 0.55;
+  const PAD = 160;
   let setW = 1, viewW = 1, offs = [];
   let pos = 0, vel = 0, dir = 1, drag = null, block = false, visible = true, hold = false, active = -1, lastCheck = 0;
 
   const measure = () => {
+    // Read layout with transforms cleared so offsets are the resting positions.
+    all.forEach((t) => (t.el.style.transform = ''));
     setW = sets[1].offsetLeft - sets[0].offsetLeft || 1;
     viewW = root.clientWidth;
     offs = first.map((t) => ({ l: t.offsetLeft, w: t.offsetWidth }));
+    const r0 = root.getBoundingClientRect().left;
+    all.forEach((t) => {
+      const r = t.el.getBoundingClientRect();
+      t.l = r.left - r0; t.w = r.width; t.on = null;
+    });
   };
   const render = () => {
     const x = ((pos % setW) + setW) % setW;
     const skew = reduced ? 0 : clamp(-vel * 0.25, -5, 5);
-    track.style.transform = `translate3d(${-x}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+    const tf = `translate3d(${(-x).toFixed(1)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+    for (const t of all) {
+      const sx = t.l - x;
+      const on = sx + t.w > -PAD && sx < viewW + PAD;
+      if (on !== t.on) {
+        t.on = on;
+        // Only the aria-hidden copies are hidden, so the first set stays keyboard-reachable.
+        if (t.clone) t.el.style.visibility = on ? '' : 'hidden';
+      }
+      if (on) t.el.style.transform = tf;
+    }
     return x;
   };
   const check = (x) => {

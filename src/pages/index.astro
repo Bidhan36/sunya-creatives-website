@@ -91,9 +91,9 @@ const tier = (p) => (p.ratio < 0.7 ? 'v' : p.ratio < 1.1 ? 'p' : 'w');
   .slider { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
   .slider:global(.is-drag) { cursor: grabbing; }
   .slider__track, .slider__set { display: flex; align-items: flex-start; gap: max(10px, 0.9vw); height: 100%; }
-  .slider__track { width: max-content; will-change: transform; padding-left: max(10px, 0.9vw); }
+  .slider__track { width: max-content; padding-left: max(10px, 0.9vw); }
   .slider__set { flex: none; }
-  .tile { display: block; flex: none; height: var(--h); aspect-ratio: var(--r); -webkit-user-drag: none; }
+  .tile { display: block; flex: none; height: var(--h); aspect-ratio: var(--r); -webkit-user-drag: none; will-change: transform; backface-visibility: hidden; }
   .t-w { --h: 74%; }
   .t-p { --h: 88%; }
   .t-v { --h: 100%; }
