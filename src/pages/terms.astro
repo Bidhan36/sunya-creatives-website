@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/content.js';
+---
+
+<Base title="Terms | Sunya Creatives" description="Terms for Sunya Wall Screen, the private office tool of Sunya Creatives." path="/terms/">
+  <main id="main" class="pr">
+    <h1>Terms</h1>
+    <p>Sunya Wall Screen is a private tool of Sunya Creatives. It shows the numbers of our own and our clients' social media accounts on a screen in our office. It is not offered to the public.</p>
+    <p>An account is connected only when its owner, or someone the owner has allowed, signs in and agrees. The tool only reads numbers and public videos. It never posts, changes or deletes anything.</p>
+    <p>You can disconnect at any time in the settings of your TikTok account, or by messaging us on WhatsApp at {site.contact.phone}.</p>
+    <p>The numbers come from the platforms themselves, so they can be late or incomplete.</p>
+    <p>How we handle the information is described on our <a href="/privacy/">privacy page</a>.</p>
+    <a href="/">Back to home</a>
+  </main>
+</Base>
+
+<style>
+  .pr { max-width: 62ch; padding: 140px var(--g) 100px; display: flex; flex-direction: column; gap: 18px; font-size: var(--t-md); }
+  .pr h1 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.03em; }
+  .pr a { border-bottom: 1px solid currentColor; align-self: flex-start; }
+</style>

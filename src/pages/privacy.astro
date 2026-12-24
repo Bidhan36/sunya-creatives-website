@@ -3,11 +3,15 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/content.js';
 ---
 
-<Base title="Privacy | Sunya Creatives" description="How Sunya Creatives handles the details you send through this site." path="/privacy/">
+<Base title="Privacy | Sunya Creatives" description="How Sunya Creatives handles the details you send through this site and its office wall screen." path="/privacy/">
   <main id="main" class="pr">
     <h1>Privacy</h1>
     <p>This site has no tracking cookies and no analytics. Music videos play through YouTube's privacy-enhanced player, which loads only when you press Play.</p>
     <p>The enquiry form does not store anything on this site. It opens a ready-written WhatsApp message or email, which you send yourself. We use what you send only to answer your enquiry and do not share or sell it.</p>
+    <h2>Sunya Wall Screen</h2>
+    <p>This is a private tool for our own office. When the owner of a TikTok account signs in and agrees, it reads the account's name and picture, its follower, like and video counts, and its public videos with their views. It shows these numbers on a screen in our office.</p>
+    <p>The sign-in and the numbers are kept only on a computer in our office. We do not share or sell them. To disconnect, remove the app in your TikTok settings or message us, and we delete what we have.</p>
+    <h2>Contact</h2>
     <p>To have your details deleted, message us on WhatsApp at {site.contact.phone}.</p>
     <a href="/">Back to home</a>
   </main>
@@ -16,5 +20,6 @@ import { site } from '../data/content.js';
 <style>
   .pr { max-width: 62ch; padding: 140px var(--g) 100px; display: flex; flex-direction: column; gap: 18px; font-size: var(--t-md); }
   .pr h1 { font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.03em; }
+  .pr h2 { font-weight: 500; margin-top: 18px; }
   .pr a { border-bottom: 1px solid currentColor; align-self: flex-start; }
 </style>
